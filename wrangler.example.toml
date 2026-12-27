@@ -1,0 +1,15 @@
+# OPTIONAL: Copy to wrangler.toml only for CLI deployments.
+# For GitHub-connected Pages, configure bindings in the Cloudflare dashboard.
+name = "evernear"
+compatibility_date = "2026-12-27"
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "evernear-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "evernear-media"

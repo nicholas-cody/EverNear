@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS displays (id TEXT PRIMARY KEY, owner TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, name TEXT NOT NULL, mode TEXT NOT NULL DEFAULT 'family', seconds INTEGER NOT NULL DEFAULT 8, fit TEXT NOT NULL DEFAULT 'contain', muted INTEGER NOT NULL DEFAULT 1, code_hash TEXT UNIQUE, code_expires INTEGER, token_hash TEXT UNIQUE, last_seen INTEGER, created_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS displays_owner ON displays(owner);
+CREATE TABLE IF NOT EXISTS media (id TEXT PRIMARY KEY, owner TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, name TEXT NOT NULL, mime TEXT NOT NULL, size INTEGER NOT NULL, object_key TEXT NOT NULL UNIQUE, created_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS media_owner ON media(owner);
+CREATE TABLE IF NOT EXISTS playlist (display_id TEXT NOT NULL REFERENCES displays(id) ON DELETE CASCADE, media_id TEXT NOT NULL REFERENCES media(id) ON DELETE CASCADE, position INTEGER NOT NULL, PRIMARY KEY(display_id,media_id));
+CREATE INDEX IF NOT EXISTS playlist_display_position ON playlist(display_id,position);
